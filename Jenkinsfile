@@ -22,7 +22,10 @@ pipeline {
         sh '''
           if ! command -v node >/dev/null 2>&1; then
             echo "Node not found in Jenkins container; using node:20-alpine container"
-            docker run --rm -v "$PWD":/app -w /app node:20-alpine sh -c "npm ci && npm test"
+            docker run --rm \
+              -v jenkins_home:/var/jenkins_home \
+              -w "${WORKSPACE}" \
+              node:20-alpine sh -c "npm ci && npm test"
           else
             npm ci && npm test
           fi
