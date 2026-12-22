@@ -1,0 +1,25 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps {
+        git branch: 'main', url: 'https://github.com/fadii14/cloud-frontend-cicd.git'
+      }
+    }
+    stage('Build') {
+      steps {
+        sh 'echo "Building CNS 303 Lab 11 pipeline..." && ls -la'
+      }
+    }
+    stage('Test') {
+      steps {
+        sh 'echo "Running pipeline smoke test..." && test -f Jenkinsfile.lab11'
+      }
+    }
+    stage('Notify') {
+      steps {
+        echo 'Lab 11 CI pipeline completed successfully.'
+      }
+    }
+  }
+}
